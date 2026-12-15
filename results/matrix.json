@@ -6,7 +6,7 @@
  "attackers_as_expected": 9,
  "attackers": 9,
  "alerts_from_unknown_addresses": {},
- "evaluation_seconds": 0.006,
+ "evaluation_seconds": 0.0067,
  "per_attacker": [
   {
    "id": "a1",

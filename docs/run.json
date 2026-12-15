@@ -1468,7 +1468,7 @@
   },
   {
    "rule": "hp_cryptominer",
-   "title": "Cryptocurrency miner started",
+   "title": "Cryptocurrency miner named in a command",
    "level": "high",
    "techniques": [
     "T1496"
@@ -1525,7 +1525,7 @@
   },
   {
    "rule": "hp_cryptominer",
-   "title": "Cryptocurrency miner started",
+   "title": "Cryptocurrency miner named in a command",
    "level": "high",
    "techniques": [
     "T1496"
@@ -2094,7 +2094,7 @@
   },
   {
    "name": "hp_cryptominer",
-   "title": "Cryptocurrency miner started",
+   "title": "Cryptocurrency miner named in a command",
    "level": "high",
    "techniques": [
     "T1496"

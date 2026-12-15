@@ -20,7 +20,7 @@
       'pySigma 2.4.0 read all 18 rules with 0 errors; 35 unit tests; 27 of 27 checks in see_it_run.py, including the page in Chromium.',
     ],
     shots: [
-      { file: 'honeypot-chile-1', alt: 'The map halfway through the run: an arc from the invented place of one attacker to the honeypot in Iquique, with its alerts and commands listed beside it.' },
+      { file: 'honeypot-chile-1', alt: 'The map a third of the way through the run: an arc from the invented place of one attacker to the honeypot in Iquique, with its alerts and commands listed beside it.' },
       { file: 'honeypot-chile-2', alt: 'Each simulated attacker with the Sigma rules it set off, and the ATT&CK techniques the rules cover.' },
     ],
   },
