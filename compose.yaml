@@ -53,4 +53,4 @@ volumes:
 
 secrets:
   ca:
-    file: ${BUILD_CA_FILE:-/dev/null}
+    file: ${BUILD_CA_FILE:-./tools/no-extra-ca.pem}  # empty: no extra CA; an empty file works on Windows, /dev/null does not

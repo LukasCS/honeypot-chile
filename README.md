@@ -16,9 +16,12 @@ came from, what it typed and which rule fired.
 **Local stand-ins:** the attackers are `attacks/simulate.py` in nine
 containers on the network `trap` (172.30.0.0/24); their places come from
 `attacks/scenarios.yaml`, not from an IP database. The Elasticsearch
-queries are generated but no Elasticsearch ran.
+queries that pySigma generated were run in a real Elasticsearch 9.5.7 on
+the recorded events (see Measured results).
 
-Map page: `docs/index.html` (plays `docs/run.json`, the recorded run).
+**See it:** https://lukascs.github.io/honeypot-chile/ (the map page playing
+the recorded run; the same page is `docs/index.html`, which plays
+`docs/run.json`).
 
 ## Run it
 
@@ -139,6 +142,29 @@ then `python tools/prove.py` (`results/matrix.json`, `results/alerts.json`,
 The time to evaluate is for this small run on that machine only; it says
 nothing about a busy real server.
 
+### On a Windows laptop and in a real Elasticsearch, 2026-12-15
+
+Windows 11, Intel Core Ultra 9 275HX, Docker Desktop 29.9.2 (Compose 5.6.1),
+Python 3.13.15. `python tools/see_it_run.py`: **27 of 27 checks**, the same
+161 events, 24 alerts from 16 rules, 9 of 9 attackers as expected, 35 of 35
+unit tests, 9 of 9 page checks; the nine attackers took 33 s; the 18 rules
+evaluated in 3.8 ms. The first try stopped at the image build: the build
+secret defaulted to `/dev/null`, which Windows does not have; it now
+defaults to the empty file `tools/no-extra-ca.pem`, the same thing on every
+system.
+
+The queries pySigma made from the rules, run on the 161 recorded events in
+Elasticsearch 9.5.7 (single node, in Docker) with `python
+tools/siem_check.py` (`results/siem/check.json`):
+
+| Queries | Rules checked | Found the same attacker addresses as the Python evaluator |
+|---|---|---|
+| ES\|QL (`results/siem/rules.esql`) | 16 alerting rules, 3 of them counting rules | 16 of 16 |
+| Elasticsearch query_string (`results/siem/rules.lucene.json`) | the 13 single-event rules (these queries carry no counting) | 13 of 13 |
+
+The median ES|QL query took 30.7 ms there. So the rules give the same
+answer in a real SIEM as in this repository's own evaluator, on this run.
+
 ## Running it on a real server (not done yet)
 
 Use a separate, empty VPS that holds nothing else, never a home computer.
@@ -155,7 +181,9 @@ map page).
 - paramiko 5.1.0, PyYAML 6.0.5, pytest 9.1.1
 - pySigma 2.4.0, pySigma-backend-elasticsearch 2.2.1
 - Playwright 1.66.0 with Chromium 160.0.8195.19
-- Docker 29.10.1, Docker Compose 5.8.1
+- Docker 29.10.1, Docker Compose 5.8.1 (Linux); Docker Desktop 29.9.2,
+  Compose 5.6.1 (Windows 11)
+- Elasticsearch 9.5.7 (the `elasticsearch:9.5.7` image) for `tools/siem_check.py`
 - Node 22.23.5 with topojson-client 3.1.0 and world-atlas 2.0.2 (only to
   build `docs/land.js` once, with `tools/make_land.mjs`)
 
@@ -164,10 +192,10 @@ map page).
 - A real server open to the internet: every attacker here was simulated.
 - Places from the real DB-IP file: the code path is tested with a small
   sample file that a unit test writes, not with the real download.
-- The ES|QL and Elasticsearch queries in `results/siem/` inside a real
-  Elasticsearch. pySigma's conversion also does not map the Sigma
-  `logsource` service, so a query does not filter on the door by itself.
-- The GitHub Actions workflow and the GitHub Pages site: written, not run.
+- The queries in a busy Elasticsearch with other logs in it: they ran on
+  the honeypot's own 161 events only. pySigma's conversion does not map the
+  Sigma `logsource` service, so a query does not filter on the door by
+  itself.
 
 ## Files
 

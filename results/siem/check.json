@@ -1,0 +1,282 @@
+{
+ "elasticsearch": "9.5.7",
+ "events": 161,
+ "rules": 16,
+ "esql_same": 16,
+ "lucene_checked": 13,
+ "lucene_same": 13,
+ "rows": [
+  {
+   "rule": "hp_busybox_probe",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.25"
+   ],
+   "esql": [
+    "172.30.0.25"
+   ],
+   "esql_rows": 1,
+   "esql_ms": 555.5,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.25"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_chmod_executable",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.23",
+    "172.30.0.25"
+   ],
+   "esql": [
+    "172.30.0.23",
+    "172.30.0.25"
+   ],
+   "esql_rows": 2,
+   "esql_ms": 90.5,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.23",
+    "172.30.0.25"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_credential_stuffing",
+   "aggregate": true,
+   "expected": [
+    "172.30.0.22"
+   ],
+   "esql": [
+    "172.30.0.22"
+   ],
+   "esql_rows": 1,
+   "esql_ms": 135.1,
+   "esql_same": true
+  },
+  {
+   "rule": "hp_cron_persistence",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.24"
+   ],
+   "esql": [
+    "172.30.0.24"
+   ],
+   "esql_rows": 1,
+   "esql_ms": 25.3,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.24"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_cryptominer",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.23"
+   ],
+   "esql": [
+    "172.30.0.23"
+   ],
+   "esql_rows": 2,
+   "esql_ms": 35.4,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.23"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_default_account_login",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.23",
+    "172.30.0.24",
+    "172.30.0.25"
+   ],
+   "esql": [
+    "172.30.0.23",
+    "172.30.0.24",
+    "172.30.0.25"
+   ],
+   "esql_rows": 3,
+   "esql_ms": 36.3,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.23",
+    "172.30.0.24",
+    "172.30.0.25"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_discovery_commands",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.23"
+   ],
+   "esql": [
+    "172.30.0.23"
+   ],
+   "esql_rows": 2,
+   "esql_ms": 28.4,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.23"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_history_cleared",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.24"
+   ],
+   "esql": [
+    "172.30.0.24"
+   ],
+   "esql_rows": 1,
+   "esql_ms": 26.3,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.24"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_ingress_tool_transfer",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.23",
+    "172.30.0.25"
+   ],
+   "esql": [
+    "172.30.0.23",
+    "172.30.0.25"
+   ],
+   "esql_rows": 2,
+   "esql_ms": 22.4,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.23",
+    "172.30.0.25"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_log4shell_string",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.27"
+   ],
+   "esql": [
+    "172.30.0.27"
+   ],
+   "esql_rows": 1,
+   "esql_ms": 44.8,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.27"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_path_traversal",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.27"
+   ],
+   "esql": [
+    "172.30.0.27"
+   ],
+   "esql_rows": 1,
+   "esql_ms": 24.5,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.27"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_secrets_file_probe",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.26"
+   ],
+   "esql": [
+    "172.30.0.26"
+   ],
+   "esql_rows": 2,
+   "esql_ms": 42.4,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.26"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_shell_script_run",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.25"
+   ],
+   "esql": [
+    "172.30.0.25"
+   ],
+   "esql_rows": 1,
+   "esql_ms": 19.9,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.25"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_ssh_authorized_keys",
+   "aggregate": false,
+   "expected": [
+    "172.30.0.24"
+   ],
+   "esql": [
+    "172.30.0.24"
+   ],
+   "esql_rows": 1,
+   "esql_ms": 19.8,
+   "esql_same": true,
+   "lucene": [
+    "172.30.0.24"
+   ],
+   "lucene_same": true
+  },
+  {
+   "rule": "hp_ssh_bruteforce",
+   "aggregate": true,
+   "expected": [
+    "172.30.0.21"
+   ],
+   "esql": [
+    "172.30.0.21"
+   ],
+   "esql_rows": 1,
+   "esql_ms": 24.4,
+   "esql_same": true
+  },
+  {
+   "rule": "hp_web_vuln_scan",
+   "aggregate": true,
+   "expected": [
+    "172.30.0.26"
+   ],
+   "esql": [
+    "172.30.0.26"
+   ],
+   "esql_rows": 1,
+   "esql_ms": 32.9,
+   "esql_same": true
+  }
+ ]
+}
