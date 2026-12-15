@@ -1,0 +1,22 @@
+title: BusyBox applet probe
+id: 2833a1d1-cc76-5ec3-afdd-31a6aff69b48
+name: hp_busybox_probe
+status: experimental
+description: IoT bots send /bin/busybox with a made-up applet name and read the error to learn whether they are in a real BusyBox shell.
+references:
+  - https://attack.mitre.org/techniques/T1082/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.discovery
+  - attack.t1082
+logsource:
+  product: honeypot-chile
+detection:
+  selection:
+    event: command
+    command|re: '/bin/busybox [A-Z]{4,}'
+  condition: selection
+falsepositives:
+  - None known.
+level: medium

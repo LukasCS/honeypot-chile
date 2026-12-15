@@ -1,0 +1,27 @@
+title: Cryptocurrency miner started
+id: 186cef46-3063-59b1-bfb7-9ea9938bc991
+name: hp_cryptominer
+status: experimental
+description: Miner names and mining-pool addresses on the command line.
+references:
+  - https://attack.mitre.org/techniques/T1496/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.impact
+  - attack.t1496
+logsource:
+  product: honeypot-chile
+detection:
+  selection:
+    event: command
+    command|contains:
+      - 'xmrig'
+      - 'stratum+tcp://'
+      - 'stratum+ssl://'
+      - '--donate-level'
+      - 'minerd'
+  condition: selection
+falsepositives:
+  - None on this machine.
+level: high

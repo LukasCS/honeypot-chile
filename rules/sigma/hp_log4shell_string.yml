@@ -1,0 +1,27 @@
+title: JNDI lookup string (Log4Shell) in a request
+id: dbe237c2-78d1-5d65-bb5c-23da91ceddc3
+name: hp_log4shell_string
+status: experimental
+description: "A ${jndi: string in the user agent or the path, the way attackers try CVE-2021-44228 on any web server."
+references:
+  - https://attack.mitre.org/techniques/T1190/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.initial-access
+  - attack.t1190
+  - cve.2021-44228
+logsource:
+  product: honeypot-chile
+  service: http
+detection:
+  selection_agent:
+    event: http_request
+    user_agent|contains: '${jndi:'
+  selection_path:
+    event: http_request
+    path|contains: '${jndi:'
+  condition: 1 of selection_*
+falsepositives:
+  - Security scanners run by the owner.
+level: high

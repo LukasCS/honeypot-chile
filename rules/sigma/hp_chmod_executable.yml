@@ -1,0 +1,26 @@
+title: File made executable
+id: 87b902a8-0dd0-5df5-b238-238db265edae
+name: hp_chmod_executable
+status: experimental
+description: chmod +x, 755 or 777 on a file, usually the program just downloaded.
+references:
+  - https://attack.mitre.org/techniques/T1222/002/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.defense-evasion
+  - attack.t1222.002
+logsource:
+  product: honeypot-chile
+detection:
+  selection:
+    event: command
+    command|contains:
+      - 'chmod +x'
+      - 'chmod 777'
+      - 'chmod 755'
+      - 'chmod a+x'
+  condition: selection
+falsepositives:
+  - An administrator installing a script.
+level: medium

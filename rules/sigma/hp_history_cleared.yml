@@ -1,0 +1,26 @@
+title: Shell history cleared
+id: 5a5382c6-98b3-5f93-bf3c-581e3f4bb4a9
+name: hp_history_cleared
+status: experimental
+description: "history -c, unset HISTFILE or similar: the attacker hides what it typed."
+references:
+  - https://attack.mitre.org/techniques/T1070/003/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.defense-evasion
+  - attack.t1070.003
+logsource:
+  product: honeypot-chile
+detection:
+  selection:
+    event: command
+    command|contains:
+      - 'history -c'
+      - 'unset HISTFILE'
+      - 'HISTFILE=/dev/null'
+      - '.bash_history'
+  condition: selection
+falsepositives:
+  - Rare even for administrators.
+level: high

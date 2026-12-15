@@ -1,0 +1,17 @@
+title: SSH login refused by the honeypot
+id: ddd4419e-85f9-5ace-bb42-adfd98ca656c
+name: hp_ssh_failed_login
+status: experimental
+description: One refused SSH password or key. On its own it says little; the two correlation rules count it.
+author: LukasCS
+date: 2026-12-15
+logsource:
+  product: honeypot-chile
+  service: ssh
+detection:
+  selection:
+    event: login_failed
+  condition: selection
+falsepositives:
+  - A person who mistyped the address of their own server.
+level: informational

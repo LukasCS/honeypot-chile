@@ -1,0 +1,31 @@
+title: Login with a default account and weak password
+id: bf894d57-d5d9-5a10-b143-e6ed6964b221
+name: hp_default_account_login
+status: experimental
+description: Someone got into the honeypot with a known default pair (root/123456, pi/raspberry, admin/admin and the like). The honeypot accepts these on purpose to see what comes next.
+references:
+  - https://attack.mitre.org/techniques/T1078/001/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.initial-access
+  - attack.persistence
+  - attack.t1078.001
+logsource:
+  product: honeypot-chile
+detection:
+  selection:
+    event: login_success
+    username:
+      - root
+      - admin
+      - pi
+      - ubnt
+      - support
+      - user
+      - guest
+      - oracle
+  condition: selection
+falsepositives:
+  - None on a honeypot: nobody has a reason to log in.
+level: high

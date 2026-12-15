@@ -1,0 +1,24 @@
+title: SSH key added to authorized_keys
+id: 5116d184-af8d-507a-b30b-25f209ba135c
+name: hp_ssh_authorized_keys
+status: experimental
+description: "A public key written into authorized_keys: the attacker keeps a way in that needs no password."
+references:
+  - https://attack.mitre.org/techniques/T1098/004/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.persistence
+  - attack.t1098.004
+logsource:
+  product: honeypot-chile
+detection:
+  selection:
+    event: command
+    command|contains|all:
+      - 'authorized_keys'
+      - '>'
+  condition: selection
+falsepositives:
+  - An administrator adding their own key.
+level: high

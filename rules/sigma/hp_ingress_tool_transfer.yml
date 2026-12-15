@@ -1,0 +1,22 @@
+title: Download tool used inside the shell
+id: 9ae95573-2233-5b33-ade6-d779d3f1e5c1
+name: hp_ingress_tool_transfer
+status: experimental
+description: "wget, curl, tftp or ftpget typed after login: the attacker tries to bring its own program in. The honeypot never fetches anything."
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  product: honeypot-chile
+detection:
+  selection:
+    event: command
+    command|re: '(^|[;&|(\s])(wget|curl|tftp|ftpget)\s'
+  condition: selection
+falsepositives:
+  - An administrator downloading an update on a real server.
+level: high

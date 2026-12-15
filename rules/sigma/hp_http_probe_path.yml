@@ -1,0 +1,28 @@
+title: Request for a path that only scanners ask for
+id: 37e74c22-2c26-5726-bd9b-0d21b731d2bb
+name: hp_http_probe_path
+status: experimental
+description: A web request for a well-known admin page, config file or vulnerable endpoint. The scan rule counts how many different ones one address asks for.
+author: LukasCS
+date: 2026-12-15
+logsource:
+  product: honeypot-chile
+  service: http
+detection:
+  selection:
+    event: http_request
+    path|contains:
+      - '/.env'
+      - '/wp-login.php'
+      - '/phpmyadmin'
+      - '/.git/'
+      - '/HNAP1'
+      - '/boaform'
+      - '/actuator'
+      - '/cgi-bin/'
+      - '/vendor/phpunit'
+      - '/solr/'
+  condition: selection
+falsepositives:
+  - A person who typed a wrong address.
+level: informational

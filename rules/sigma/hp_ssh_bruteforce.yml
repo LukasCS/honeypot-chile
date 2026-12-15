@@ -1,0 +1,22 @@
+title: SSH password guessing from one address
+id: a45de1bf-c900-52ef-9c72-5062de4874c6
+name: hp_ssh_bruteforce
+status: experimental
+description: At least 10 refused SSH logins from one address within one minute.
+references:
+  - https://attack.mitre.org/techniques/T1110/001/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+correlation:
+  type: event_count
+  rules:
+    - hp_ssh_failed_login
+  group-by:
+    - src_ip
+  timespan: 1m
+  condition:
+    gte: 10
+level: high

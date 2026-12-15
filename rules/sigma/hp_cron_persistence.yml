@@ -1,0 +1,25 @@
+title: Cron job written
+id: b5a0544e-d25d-55f3-9fd4-d914e3d7de04
+name: hp_cron_persistence
+status: experimental
+description: crontab or /etc/cron used after login, to start the dropped program again every few minutes.
+references:
+  - https://attack.mitre.org/techniques/T1053/003/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.003
+logsource:
+  product: honeypot-chile
+detection:
+  selection:
+    event: command
+    command|contains:
+      - 'crontab'
+      - '/etc/cron'
+  condition: selection
+falsepositives:
+  - An administrator scheduling a backup.
+level: high

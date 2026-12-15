@@ -1,0 +1,22 @@
+title: Downloaded shell script run
+id: 356458e3-1c66-5279-bc12-f537b095d11a
+name: hp_shell_script_run
+status: experimental
+description: sh or bash given a .sh file, the usual second step after a download.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: honeypot-chile
+detection:
+  selection:
+    event: command
+    command|re: '(^|[;&|]\s*)(sh|bash)\s+[^\s;&|]+\.sh([\s;&|]|$)'
+  condition: selection
+falsepositives:
+  - An administrator running a setup script.
+level: high

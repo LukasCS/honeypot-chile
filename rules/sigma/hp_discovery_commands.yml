@@ -1,0 +1,27 @@
+title: System information discovery after login
+id: c9c00677-4631-522e-97f6-7b0e0b319986
+name: hp_discovery_commands
+status: experimental
+description: "Commands that ask what the machine is: kernel, CPU count and model, OS release. Miners check the CPU before they choose a build."
+references:
+  - https://attack.mitre.org/techniques/T1082/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.discovery
+  - attack.t1082
+logsource:
+  product: honeypot-chile
+detection:
+  selection:
+    event: command
+    command|contains:
+      - 'uname -a'
+      - '/proc/cpuinfo'
+      - 'lscpu'
+      - 'nproc'
+      - '/etc/issue'
+  condition: selection
+falsepositives:
+  - An administrator on a real server; on the honeypot, none.
+level: medium

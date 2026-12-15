@@ -1,0 +1,23 @@
+title: Web vulnerability scan from one address
+id: 683525a5-193c-515f-82f2-f9e5d2f3155c
+name: hp_web_vuln_scan
+status: experimental
+description: At least 5 different scanner-only paths asked for by one address within one minute.
+references:
+  - https://attack.mitre.org/techniques/T1595/002/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.reconnaissance
+  - attack.t1595.002
+correlation:
+  type: value_count
+  rules:
+    - hp_http_probe_path
+  group-by:
+    - src_ip
+  timespan: 1m
+  condition:
+    gte: 5
+    field: path
+level: medium

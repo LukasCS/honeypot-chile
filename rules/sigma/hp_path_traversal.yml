@@ -1,0 +1,28 @@
+title: Path traversal in a web request
+id: afb2e360-c4e8-5794-87ea-68138242f216
+name: hp_path_traversal
+status: experimental
+description: "../ or its encoded forms in the path: an attempt to read files outside the web root, such as /etc/passwd."
+references:
+  - https://attack.mitre.org/techniques/T1190/
+author: LukasCS
+date: 2026-12-15
+tags:
+  - attack.initial-access
+  - attack.t1190
+logsource:
+  product: honeypot-chile
+  service: http
+detection:
+  selection:
+    event: http_request
+    path|contains:
+      - '../'
+      - '..%2f'
+      - '%2e%2e'
+      - '.%2e/'
+      - '%2e./'
+  condition: selection
+falsepositives:
+  - Security scanners run by the owner.
+level: high
