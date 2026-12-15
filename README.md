@@ -133,7 +133,7 @@ then `python tools/prove.py` (`results/matrix.json`, `results/alerts.json`,
 | Rule check with pySigma 2.4.0 | 18 rules read, 0 errors; 16 ES|QL and 16 Elasticsearch queries |
 | Unit tests (`pytest`) | 35 of 35 |
 | Map page checks in Chromium 160 | 9 of 9 (every event and alert shown, no script errors) |
-| Time to evaluate 18 rules on the 161 events | 5.9 ms, median of 50 runs (`tools/prove.py`) |
+| Time to evaluate 18 rules on the 161 events | 5.9 ms and 6.6 ms, the medians of 50 evaluations in two runs of `tools/prove.py` |
 | Time for the nine attackers to finish | 33 s (the slow guesser waits on purpose) |
 
 The time to evaluate is for this small run on that machine only; it says
