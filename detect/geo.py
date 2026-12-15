@@ -16,6 +16,8 @@ from pathlib import Path
 
 import yaml
 
+LOCAL = [ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8")]
+
 
 class SimulationLocator:
     def __init__(self, scenarios_path):
@@ -28,18 +30,20 @@ class SimulationLocator:
 
 class DbipLocator:
     def __init__(self, csv_path):
-        self.starts, self.rows = [], []
+        entries = []
         with open(csv_path, newline="", encoding="utf-8") as f:
             for row in csv.reader(f):
                 start, end = ipaddress.ip_address(row[0]), ipaddress.ip_address(row[1])
                 if start.version != 4:
                     continue
-                self.starts.append(int(start))
-                self.rows.append((int(end), row[3], row[5], float(row[6]), float(row[7])))
+                entries.append((int(start), (int(end), row[3], row[5], float(row[6]), float(row[7]))))
+        entries.sort()
+        self.starts = [start for start, _ in entries]
+        self.rows = [row for _, row in entries]
 
     def locate(self, ip):
         address = ipaddress.ip_address(ip)
-        if address.version != 4 or address.is_private:
+        if address.version != 4 or any(address in net for net in LOCAL):
             return None
         i = bisect.bisect_right(self.starts, int(address)) - 1
         if i < 0 or int(address) > self.rows[i][0]:
