@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 SENSOR = os.environ.get("HONEYPOT_SENSOR", "hp-chile-1")
 _lock = threading.Lock()
 _file = None
+ready = False  # set once the doors are up; the start-up self-test is not an attacker
 
 
 def open_log(path):
@@ -35,6 +36,8 @@ def now():
 
 def emit(proto, event, session, peer, dst_port, **fields):
     """Write one event. Values are cut to 512 characters: an attacker decides their length."""
+    if not ready:
+        return None
     record = {
         "ts": now(),
         "sensor": SENSOR,

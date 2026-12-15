@@ -43,7 +43,7 @@ def _read_line(conn, state):
 def handle(conn, peer, port):
     session = events.new_session()
     state = {}
-    events.emit("telnet", "connect", session, peer, port)
+    seen = events.emit("telnet", "connect", session, peer, port) is not None
     try:
         for _ in range(3):
             conn.sendall(b"\r\nlogin: ")
@@ -78,7 +78,8 @@ def handle(conn, peer, port):
     except OSError:
         pass
     finally:
-        events.emit("telnet", "disconnect", session, peer, port)
+        if seen:
+            events.emit("telnet", "disconnect", session, peer, port)
         conn.close()
 
 

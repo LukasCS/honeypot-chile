@@ -82,7 +82,7 @@ def _read_line(chan):
 
 def handle(client, peer, port, host_key):
     session = events.new_session()
-    events.emit("ssh", "connect", session, peer, port)
+    seen = events.emit("ssh", "connect", session, peer, port) is not None
     transport = paramiko.Transport(client)
     transport.local_version = BANNER
     transport.add_server_key(host_key)
@@ -115,7 +115,8 @@ def handle(client, peer, port, host_key):
     except (paramiko.SSHException, EOFError, OSError, socket.timeout):
         pass
     finally:
-        events.emit("ssh", "disconnect", session, peer, port)
+        if seen:
+            events.emit("ssh", "disconnect", session, peer, port)
         transport.close()
 
 

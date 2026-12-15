@@ -1,0 +1,54 @@
+# The honeypot and nine simulated attackers on one closed network (no route to the internet).
+#   docker compose up -d honeypot                 start the honeypot alone
+#   docker compose --profile attack up            also play the nine attackers once
+# tools/see_it_run.py does both, collects the events and checks the result.
+
+x-attacker: &attacker
+  build: {context: ., target: attacker, args: {PYTHON_IMAGE: "${PYTHON_IMAGE:-python:3.13-slim}"}, secrets: [ca]}
+  image: honeypot-chile-attacker
+  profiles: [attack]
+  depends_on: {honeypot: {condition: service_healthy}}
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  restart: "no"
+
+services:
+  honeypot:
+    build: {context: ., target: honeypot, args: {PYTHON_IMAGE: "${PYTHON_IMAGE:-python:3.13-slim}"}, secrets: [ca]}
+    image: honeypot-chile
+    environment: {HP_LOG: /data/events.jsonl}
+    volumes: [events:/data]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 256
+    networks: {trap: {ipv4_address: 172.30.0.10}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; assert socket.create_connection(('127.0.0.1', 9100), 2).recv(3) == b'ok\\n'"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  a1: {<<: *attacker, command: [a1], networks: {trap: {ipv4_address: 172.30.0.21}}}
+  a2: {<<: *attacker, command: [a2], networks: {trap: {ipv4_address: 172.30.0.22}}}
+  a3: {<<: *attacker, command: [a3], networks: {trap: {ipv4_address: 172.30.0.23}}}
+  a4: {<<: *attacker, command: [a4], networks: {trap: {ipv4_address: 172.30.0.24}}}
+  a5: {<<: *attacker, command: [a5], networks: {trap: {ipv4_address: 172.30.0.25}}}
+  a6: {<<: *attacker, command: [a6], networks: {trap: {ipv4_address: 172.30.0.26}}}
+  a7: {<<: *attacker, command: [a7], networks: {trap: {ipv4_address: 172.30.0.27}}}
+  a8: {<<: *attacker, command: [a8], networks: {trap: {ipv4_address: 172.30.0.28}}}
+  n1: {<<: *attacker, command: [n1], networks: {trap: {ipv4_address: 172.30.0.29}}}
+
+networks:
+  trap:
+    internal: true
+    ipam: {config: [{subnet: 172.30.0.0/24}]}
+
+volumes:
+  events:
+
+secrets:
+  ca:
+    file: ${BUILD_CA_FILE:-/dev/null}
