@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+.pytest_cache/
+tools/node_modules/
+results/run-*/
