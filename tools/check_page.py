@@ -72,8 +72,8 @@ def main():
             out = ROOT / "shots"
             out.mkdir(exist_ok=True)
             alert_times = [a["t"] for a in run["alerts"]]
-            moments = [("1-map-mid-run", alert_times[len(alert_times) // 3] + 0.4),
-                       ("2-miner-and-persistence", alert_times[len(alert_times) * 2 // 3] + 0.4),
+            moments = [("1-map-a-third-of-the-way", alert_times[len(alert_times) // 3] + 0.4),
+                       ("2-map-two-thirds-of-the-way", alert_times[len(alert_times) * 2 // 3] + 0.4),
                        ("3-end-of-run", state["duration"])]
             for name, t in moments:
                 page.goto(url + f"?t={t:.1f}&speed=4")
