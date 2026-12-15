@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Only for tools/make_land.mjs, which draws docs/land.js once.",
+  "devDependencies": { "topojson-client": "3.1.0", "world-atlas": "2.0.2" }
+}

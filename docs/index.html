@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honeypot Chile: a recorded run</title>
+<meta name="description" content="A honeypot with SSH, Telnet and web doors, Sigma rules mapped to MITRE ATT&CK, and a map that plays a recorded run of simulated attacks.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Honeypot Chile</h1>
+    <p class="sub">SSH, Telnet and web doors that only listen. Sigma rules mapped to MITRE ATT&amp;CK turn what they hear into alerts.</p>
+  </div>
+  <p class="honest" id="honest">Recorded run of <strong>simulated</strong> attacks. Every attacker was a container on one machine, so the places on the map are invented labels. It has not run on a real server open to the internet yet.</p>
+</header>
+
+<section class="controls" aria-label="Replay">
+  <button type="button" id="play" class="primary">Play</button>
+  <button type="button" id="restart">From the start</button>
+  <label>Speed
+    <select id="speed">
+      <option value="1">1x</option>
+      <option value="4" selected>4x</option>
+      <option value="16">16x</option>
+      <option value="64">64x</option>
+    </select>
+  </label>
+  <input type="range" id="scrub" min="0" max="100" step="0.1" value="0" aria-label="Time in the run">
+  <span id="clock" class="mono">0.0 s</span>
+</section>
+
+<main class="layout">
+  <section class="mapbox" aria-label="Map of the attacks">
+    <svg id="map" viewBox="0 0 1000 500" role="img" aria-labelledby="map-title">
+      <title id="map-title">World map: a line is drawn from each attacker's place to the honeypot in Iquique, Chile, as its events are played.</title>
+      <rect width="1000" height="500" class="sea"/>
+      <path id="land" class="land"/>
+      <g id="arcs"></g>
+      <g id="pins"></g>
+    </svg>
+    <ul class="legend">
+      <li><span class="dot ssh"></span>SSH</li>
+      <li><span class="dot telnet"></span>Telnet</li>
+      <li><span class="dot http"></span>Web</li>
+      <li><span class="dot alert"></span>Alert from a Sigma rule</li>
+    </ul>
+  </section>
+
+  <aside class="side">
+    <div class="counts" role="status" aria-live="polite">
+      <div><span id="n-events">0</span><small>events</small></div>
+      <div><span id="n-alerts">0</span><small>alerts</small></div>
+      <div><span id="n-attackers">0</span><small>attackers seen</small></div>
+    </div>
+    <h2>Alerts</h2>
+    <ol id="alerts" class="alerts"></ol>
+    <h2>What the doors hear</h2>
+    <ol id="feed" class="feed mono"></ol>
+  </aside>
+</main>
+
+<section class="tables">
+  <div>
+    <h2>Each attacker against its expected rules</h2>
+    <table id="matrix"><thead><tr><th>Attacker</th><th>Place (invented)</th><th>Rules that fired</th><th>As expected</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div>
+    <h2>MITRE ATT&amp;CK techniques</h2>
+    <table id="techniques"><thead><tr><th>Technique</th><th>Rules</th><th>Alerts</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<footer class="foot">
+  <p id="recorded"></p>
+  <p>Map: Natural Earth 1:110m land (public domain). <a href="https://github.com/LukasCS/honeypot-chile">Source code</a></p>
+</footer>
+<script src="land.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 pytest==9.1.1
-PyYAML==6.0.3
+PyYAML==6.0.5
 paramiko==5.1.0
 pySigma==2.4.0
 pySigma-backend-elasticsearch==2.2.1
