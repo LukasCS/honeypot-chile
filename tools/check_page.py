@@ -1,6 +1,6 @@
 """Open the map page in Chromium, play the whole run fast, and check what it shows.
 
-python tools/check_page.py [URL]          default: serves docs/ on a free local port
+python tools/check_page.py [URL]          default: serves docs/ (or --docs DIR) on a free local port
 python tools/check_page.py --shots        also saves the pictures in shots/ (1280x800)
 Exit code 0 means every check passed. Needs Playwright with Chromium (or Chrome: --chrome).
 """
@@ -24,12 +24,12 @@ def check(name, good, detail=""):
     print(("ok   " if good else "FAIL ") + name, detail, flush=True)
 
 
-def serve_docs():
+def serve_docs(docs):
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *args):
             pass
 
-    handler = functools.partial(Quiet, directory=str(ROOT / "docs"))
+    handler = functools.partial(Quiet, directory=str(docs))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return f"http://127.0.0.1:{server.server_port}/"
@@ -39,10 +39,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("url", nargs="?")
     parser.add_argument("--shots", action="store_true")
+    parser.add_argument("--docs", default="docs", help="folder with index.html and run.json")
     parser.add_argument("--chrome", action="store_true", help="use the installed Chrome instead of Playwright's Chromium")
     args = parser.parse_args()
-    url = args.url or serve_docs()
-    run = json.loads((ROOT / "docs/run.json").read_text())
+    docs = ROOT / args.docs
+    url = args.url or serve_docs(docs)
+    run = json.loads((docs / "run.json").read_text())
     errors = []
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome" if args.chrome else None, headless=True)

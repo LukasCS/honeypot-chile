@@ -1,0 +1,156 @@
+{
+ "events": 161,
+ "alerts": 24,
+ "rules": 18,
+ "alerting_rules": 16,
+ "attackers_as_expected": 9,
+ "attackers": 9,
+ "alerts_from_unknown_addresses": {},
+ "evaluation_seconds": 0.006,
+ "per_attacker": [
+  {
+   "id": "a1",
+   "name": "SSH password guesser",
+   "ip": "172.30.0.21",
+   "expected": [
+    "hp_ssh_bruteforce"
+   ],
+   "fired": {
+    "hp_ssh_bruteforce": 2
+   },
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  },
+  {
+   "id": "a2",
+   "name": "Credential stuffer",
+   "ip": "172.30.0.22",
+   "expected": [
+    "hp_credential_stuffing"
+   ],
+   "fired": {
+    "hp_credential_stuffing": 1
+   },
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  },
+  {
+   "id": "a3",
+   "name": "Miner dropper",
+   "ip": "172.30.0.23",
+   "expected": [
+    "hp_chmod_executable",
+    "hp_cryptominer",
+    "hp_default_account_login",
+    "hp_discovery_commands",
+    "hp_ingress_tool_transfer"
+   ],
+   "fired": {
+    "hp_chmod_executable": 1,
+    "hp_cryptominer": 2,
+    "hp_default_account_login": 1,
+    "hp_discovery_commands": 2,
+    "hp_ingress_tool_transfer": 1
+   },
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  },
+  {
+   "id": "a4",
+   "name": "Persistence kit",
+   "ip": "172.30.0.24",
+   "expected": [
+    "hp_cron_persistence",
+    "hp_default_account_login",
+    "hp_history_cleared",
+    "hp_ssh_authorized_keys"
+   ],
+   "fired": {
+    "hp_cron_persistence": 1,
+    "hp_default_account_login": 1,
+    "hp_history_cleared": 1,
+    "hp_ssh_authorized_keys": 1
+   },
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  },
+  {
+   "id": "a5",
+   "name": "IoT botnet over Telnet",
+   "ip": "172.30.0.25",
+   "expected": [
+    "hp_busybox_probe",
+    "hp_chmod_executable",
+    "hp_default_account_login",
+    "hp_ingress_tool_transfer",
+    "hp_shell_script_run"
+   ],
+   "fired": {
+    "hp_busybox_probe": 1,
+    "hp_chmod_executable": 1,
+    "hp_default_account_login": 1,
+    "hp_ingress_tool_transfer": 1,
+    "hp_shell_script_run": 1
+   },
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  },
+  {
+   "id": "a6",
+   "name": "Web vulnerability scanner",
+   "ip": "172.30.0.26",
+   "expected": [
+    "hp_secrets_file_probe",
+    "hp_web_vuln_scan"
+   ],
+   "fired": {
+    "hp_secrets_file_probe": 2,
+    "hp_web_vuln_scan": 1
+   },
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  },
+  {
+   "id": "a7",
+   "name": "Web exploit thrower",
+   "ip": "172.30.0.27",
+   "expected": [
+    "hp_log4shell_string",
+    "hp_path_traversal"
+   ],
+   "fired": {
+    "hp_log4shell_string": 1,
+    "hp_path_traversal": 1
+   },
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  },
+  {
+   "id": "a8",
+   "name": "Slow guesser (under the threshold)",
+   "ip": "172.30.0.28",
+   "expected": [],
+   "fired": {},
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  },
+  {
+   "id": "n1",
+   "name": "Ordinary visitor",
+   "ip": "172.30.0.29",
+   "expected": [],
+   "fired": {},
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  }
+ ]
+}

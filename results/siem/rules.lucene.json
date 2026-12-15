@@ -1,0 +1,314 @@
+{
+ "hp_busybox_probe": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:command AND command:/.*(\\/bin\\/busybox [A-Z]{4,}).*/",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_chmod_executable": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:command AND (command:(*chmod\\ \\+x* OR *chmod\\ 777* OR *chmod\\ 755* OR *chmod\\ a\\+x*))",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_credential_stuffing": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "(event:login_failed)",
+       "analyze_wildcard": true
+      }
+     },
+     {
+      "range": {
+       "@timestamp": {
+        "gte": "now-120s"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "aggs": {
+   "by_src_ip": {
+    "terms": {
+     "field": "src_ip",
+     "size": 10000
+    },
+    "aggs": {
+     "distinct_values": {
+      "cardinality": {
+       "field": "username"
+      }
+     },
+     "count_check": {
+      "bucket_selector": {
+       "buckets_path": {
+        "count": "distinct_values"
+       },
+       "script": "params.count >= 8"
+      }
+     }
+    }
+   }
+  },
+  "size": 0
+ },
+ "hp_cron_persistence": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:command AND (command:(*crontab* OR *\\/etc\\/cron*))",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_cryptominer": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:command AND (command:(*xmrig* OR *stratum\\+tcp\\:\\/\\/* OR *stratum\\+ssl\\:\\/\\/* OR *\\-\\-donate\\-level* OR *minerd*))",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_default_account_login": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:login_success AND (username:(root OR admin OR pi OR ubnt OR support OR user OR guest OR oracle))",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_discovery_commands": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:command AND (command:(*uname\\ \\-a* OR *\\/proc\\/cpuinfo* OR *lscpu* OR *nproc* OR *\\/etc\\/issue*))",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_history_cleared": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:command AND (command:(*history\\ \\-c* OR *unset\\ HISTFILE* OR *HISTFILE\\=\\/dev\\/null* OR *.bash_history*))",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_ingress_tool_transfer": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:command AND command:/(()|.*([;\\&|(\\s]))((wget|curl|tftp|ftpget)\\s).*/",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_log4shell_string": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "(event:http_request AND user_agent:*$\\{jndi\\:*) OR (event:http_request AND path:*$\\{jndi\\:*)",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_path_traversal": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:http_request AND (path:(*..\\/* OR *..%2f* OR *%2e%2e* OR *.%2e\\/* OR *%2e.\\/*))",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_secrets_file_probe": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:http_request AND (path:(*\\/.env* OR *\\/.git\\/config* OR *\\/.aws\\/credentials* OR *\\/config.json*))",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_shell_script_run": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:command AND command:/(()|.*([;\\&|]\\s*))((sh|bash)\\s+[^\\s;\\&|]+\\.sh)(([\\s;\\&|]).*|())/",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_ssh_authorized_keys": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "event:command AND (command:*authorized_keys* AND command:*\\>*)",
+       "analyze_wildcard": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "hp_ssh_bruteforce": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "(event:login_failed)",
+       "analyze_wildcard": true
+      }
+     },
+     {
+      "range": {
+       "@timestamp": {
+        "gte": "now-60s"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "aggs": {
+   "by_src_ip": {
+    "terms": {
+     "field": "src_ip",
+     "size": 10000
+    },
+    "aggs": {
+     "count_check": {
+      "bucket_selector": {
+       "buckets_path": {
+        "count": "_count"
+       },
+       "script": "params.count >= 10"
+      }
+     }
+    }
+   }
+  },
+  "size": 0
+ },
+ "hp_web_vuln_scan": {
+  "query": {
+   "bool": {
+    "must": [
+     {
+      "query_string": {
+       "query": "(event:http_request AND (path:(*\\/.env* OR *\\/wp\\-login.php* OR *\\/phpmyadmin* OR *\\/.git\\/* OR *\\/HNAP1* OR *\\/boaform* OR *\\/actuator* OR *\\/cgi\\-bin\\/* OR *\\/vendor\\/phpunit* OR *\\/solr\\/*)))",
+       "analyze_wildcard": true
+      }
+     },
+     {
+      "range": {
+       "@timestamp": {
+        "gte": "now-60s"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "aggs": {
+   "by_src_ip": {
+    "terms": {
+     "field": "src_ip",
+     "size": 10000
+    },
+    "aggs": {
+     "distinct_values": {
+      "cardinality": {
+       "field": "path"
+      }
+     },
+     "count_check": {
+      "bucket_selector": {
+       "buckets_path": {
+        "count": "distinct_values"
+       },
+       "script": "params.count >= 5"
+      }
+     }
+    }
+   }
+  },
+  "size": 0
+ }
+}

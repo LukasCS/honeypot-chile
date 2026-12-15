@@ -1,0 +1,54 @@
+// hp_busybox_probe
+from * metadata _id, _index, _version | where event=="command" and command rlike ".*(/bin/busybox [A-Z]{4,}).*"
+
+// hp_chmod_executable
+from * metadata _id, _index, _version | where event=="command" and (command like "*chmod +x*" or command like "*chmod 777*" or command like "*chmod 755*" or command like "*chmod a+x*")
+
+// hp_credential_stuffing
+from * metadata _id, _index, _version | where event=="login_failed"
+| eval timebucket=date_trunc(2minutes, @timestamp) | stats value_count=count_distinct(username) by timebucket, src_ip
+| where value_count >= 8
+
+// hp_cron_persistence
+from * metadata _id, _index, _version | where event=="command" and (command like "*crontab*" or command like "*/etc/cron*")
+
+// hp_cryptominer
+from * metadata _id, _index, _version | where event=="command" and (command like "*xmrig*" or command like "*stratum+tcp://*" or command like "*stratum+ssl://*" or command like "*--donate-level*" or command like "*minerd*")
+
+// hp_default_account_login
+from * metadata _id, _index, _version | where event=="login_success" and (username in ("root", "admin", "pi", "ubnt", "support", "user", "guest", "oracle"))
+
+// hp_discovery_commands
+from * metadata _id, _index, _version | where event=="command" and (command like "*uname -a*" or command like "*/proc/cpuinfo*" or command like "*lscpu*" or command like "*nproc*" or command like "*/etc/issue*")
+
+// hp_history_cleared
+from * metadata _id, _index, _version | where event=="command" and (command like "*history -c*" or command like "*unset HISTFILE*" or command like "*HISTFILE=/dev/null*" or command like "*.bash_history*")
+
+// hp_ingress_tool_transfer
+from * metadata _id, _index, _version | where event=="command" and command rlike "(()|.*([;\\&|(\\s]))((wget|curl|tftp|ftpget)\\s).*"
+
+// hp_log4shell_string
+from * metadata _id, _index, _version | where event=="http_request" and user_agent like "*${jndi:*" or event=="http_request" and path like "*${jndi:*"
+
+// hp_path_traversal
+from * metadata _id, _index, _version | where event=="http_request" and (path like "*../*" or path like "*..%2f*" or path like "*%2e%2e*" or path like "*.%2e/*" or path like "*%2e./*")
+
+// hp_secrets_file_probe
+from * metadata _id, _index, _version | where event=="http_request" and (path like "*/.env*" or path like "*/.git/config*" or path like "*/.aws/credentials*" or path like "*/config.json*")
+
+// hp_shell_script_run
+from * metadata _id, _index, _version | where event=="command" and command rlike "(()|.*([;\\&|]\\s*))((sh|bash)\\s+[^\\s;\\&|]+\\.sh)(([\\s;\\&|]).*|())"
+
+// hp_ssh_authorized_keys
+from * metadata _id, _index, _version | where event=="command" and command like "*authorized_keys*" and command like "*>*"
+
+// hp_ssh_bruteforce
+from * metadata _id, _index, _version | where event=="login_failed"
+| eval timebucket=date_trunc(1minutes, @timestamp) | stats event_count=count() by timebucket, src_ip
+| where event_count >= 10
+
+// hp_web_vuln_scan
+from * metadata _id, _index, _version | where event=="http_request" and (path like "*/.env*" or path like "*/wp-login.php*" or path like "*/phpmyadmin*" or path like "*/.git/*" or path like "*/HNAP1*" or path like "*/boaform*" or path like "*/actuator*" or path like "*/cgi-bin/*" or path like "*/vendor/phpunit*" or path like "*/solr/*")
+| eval timebucket=date_trunc(1minutes, @timestamp) | stats value_count=count_distinct(path) by timebucket, src_ip
+| where value_count >= 5
+

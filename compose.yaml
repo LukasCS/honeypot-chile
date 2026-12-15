@@ -13,6 +13,8 @@ x-attacker: &attacker
   security_opt: [no-new-privileges:true]
   restart: "no"
 
+name: honeypot-chile
+
 services:
   honeypot:
     build: {context: ., target: honeypot, args: {PYTHON_IMAGE: "${PYTHON_IMAGE:-python:3.13-slim}"}, secrets: [ca]}
