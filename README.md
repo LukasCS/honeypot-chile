@@ -213,3 +213,13 @@ Map data: Natural Earth 1:110m land, public domain, through world-atlas.
 ## Licence
 
 MIT
+
+## Screenshots
+
+![Map a third of the way](shots/1-map-a-third-of-the-way.png)
+
+![Map two thirds of the way](shots/2-map-two-thirds-of-the-way.png)
+
+![End of run](shots/3-end-of-run.png)
+
+![Rules and attack techniques](shots/4-rules-and-attack-techniques.png)
